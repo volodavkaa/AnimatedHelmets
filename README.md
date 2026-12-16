@@ -1,26 +1,34 @@
 # Immersive Animated Helmets
 
-Вихідний код **AnimatedHelmets.dll** для Skyrim Special Edition, версія **1.0.0 RC1**.
+Walk into town and your character takes off their helmet and carries it under their left arm. Head back into the wilds and the helmet goes back on. You keep your armor bonuses either way.
 
-Персонаж знімає шолом у місті, несе його під лівою рукою й надягає за містом. Бонуси спорядження зберігаються. Коротке натискання **H** перемикає стан вручну.
+Tap **H** in third person with your hands free to switch manually. [SkyUI](https://www.nexusmods.com/skyrimspecialedition/mods/12604) adds an optional settings menu where you can change the key and choose when the helmet comes off or goes back on.
 
-[Код плагіна](src/Plugin.cpp) · [Підтримувані версії гри](src/Versions.h) · [Тести](tests/)
+**Skyrim Special Edition · 1.0.0 RC1**
 
-## Збірка DLL
+[Plugin source](src/Plugin.cpp) · [Supported game versions](src/Versions.h) · [Tests](tests/)
 
-Потрібні Windows x64, Visual Studio 2022 з C++ та Windows SDK із C++/WinRT. Скрипт шукає редакцію Community. Для іншої редакції задай `VSROOT` як шлях до каталогу Visual Studio.
+This repository contains the source for `AnimatedHelmets.dll`. The full mod includes a separate ESP and menu script. To play, install [SKSE64](https://www.nexusmods.com/skyrimspecialedition/mods/30379) and [Address Library](https://www.nexusmods.com/skyrimspecialedition/mods/32444) for your version of Skyrim.
 
-1. Скопіюй `include` і `src` з [CommonLibSSE-NG](https://github.com/Zzyxz/CommonLibSSE-NG/tree/d4ee41104c391ac4e19093c97c3a76138bf6b55a/extern/CommonLibSSE) у `vendor\CommonLibSSE`.
-2. Так само скопіюй `include` і `src` зі [spdlog 1.15.3](https://github.com/gabime/spdlog/tree/v1.15.3) у `vendor\spdlog`.
-3. У корені репозиторію виконай `build.cmd`. Результат з’явиться у `build\AnimatedHelmets.dll`.
+## Build the DLL
 
-Для залежностей в інших каталогах задай `COMMONLIB_SOURCE` і `SPDLOG_SOURCE` до запуску. Після зміни залежностей почни з чистого каталогу `build`. [Дані руху для обох скелетів](src/ElbowData.h) уже входять до коду.
+Use Windows x64, Visual Studio 2022 with C++ tools, and the Windows SDK with C++/WinRT. The script looks for Community by default. For another edition, set `VSROOT` to your Visual Studio installation folder.
 
-## Перевірки без запуску Skyrim
+1. Copy the `include` and `src` folders from [CommonLibSSE-NG](https://github.com/Zzyxz/CommonLibSSE-NG/tree/d4ee41104c391ac4e19093c97c3a76138bf6b55a/extern/CommonLibSSE) into `vendor\CommonLibSSE`.
+2. Copy the same two folders from [spdlog 1.15.3](https://github.com/gabime/spdlog/tree/v1.15.3) into `vendor\spdlog`.
+3. Run `build.cmd` from the repository root. The script creates `build\AnimatedHelmets.dll`.
 
-- `build.cmd test` перевіряє рухи, відображення шолома, переходи між локаціями та налаштування. Достатньо інструментів Visual Studio.
-- Для додаткових перевірок задай `AH_LIBRARY` як шлях до каталогу з файлами Address Library для всіх восьми версій гри. Виконай `build.cmd runtimes` для перевірки таблиць адрес. Після збірки DLL виконай `build.cmd loadtest` для перевірки ініціалізації плагіна з імітацією служб SKSE. Для цього тесту потрібен Python 3.
+To use existing dependency folders, set `COMMONLIB_SOURCE` and `SPDLOG_SOURCE`. Start with a clean `build` folder when changing dependencies. The repository includes [animation data for both skeletons](src/ElbowData.h).
 
-Це репозиторій коду DLL. Ігровий пакет із меню MCM постачається окремо. Перевірки поза грою не підтверджують проходження ігрових тестів RC1.
+## Test without launching Skyrim
 
-[Умови використання сторонніх бібліотек](THIRD_PARTY_NOTICES.txt)
+Run `build.cmd test` to check animations, helmet visibility, location changes, and settings. This step only needs the Visual Studio tools.
+
+For the two additional tests, set `AH_LIBRARY` to the folder containing the Address Library databases for all eight supported game versions.
+
+- `build.cmd runtimes` checks the address tables.
+- `build.cmd loadtest` loads the compiled DLL with simulated SKSE services. Build the DLL first and have Python 3 on your PATH.
+
+These tests run outside the game. In-game testing of RC1 is still pending.
+
+[Third-party notices](THIRD_PARTY_NOTICES.txt)
